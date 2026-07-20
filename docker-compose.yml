@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-fitting}
+      POSTGRES_USER: ${POSTGRES_USER:-fitting}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-fitting_dev}
+    ports: ["5432:5432"]
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-fitting}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  ai-service:
+    build: ./ai-service
+    environment:
+      AI_RATE_LIMIT_PER_MINUTE: ${AI_RATE_LIMIT_PER_MINUTE:-10}
+    ports: ["8001:8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://fitting:fitting_dev@postgres:5432/fitting}
+      AI_SERVICE_URL: ${AI_SERVICE_URL:-http://ai-service:8001}
+      AI_SERVICE_TIMEOUT_SECONDS: ${AI_SERVICE_TIMEOUT_SECONDS:-30}
+      AUTH_MODE: ${AUTH_MODE:-development}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      ai-service: {condition: service_healthy}
+    command: ["sh", "-c", "python -m app.db.seed && uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+volumes:
+  postgres_data:
+

@@ -1,0 +1,13 @@
+name: shared_services
+description: API, auth, cache and media services shared by Fitting clients.
+version: 0.1.0
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+dependencies:
+  dio: ^5.7.0
+  hive: ^2.2.3
+  firebase_auth: ^5.3.4
+  firebase_messaging: ^15.1.6
+  flutter_image_compress: ^2.4.0
+  shared_models: {path: ../shared_models}
+

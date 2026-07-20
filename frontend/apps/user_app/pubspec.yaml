@@ -1,0 +1,27 @@
+name: user_app
+description: Fitting customer mobile application.
+publish_to: none
+version: 0.1.0+1
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+dependencies:
+  flutter: {sdk: flutter}
+  flutter_riverpod: ^2.6.1
+  easy_localization: ^3.0.7
+  camera: ^0.11.0+2
+  firebase_core: ^3.8.1
+  firebase_auth: ^5.3.4
+  firebase_messaging: ^15.1.6
+  google_maps_flutter: ^2.10.0
+  geolocator: ^13.0.2
+  lottie: ^3.3.0
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  shared_models: {path: ../../packages/shared_models}
+  shared_services: {path: ../../packages/shared_services}
+  shared_ui: {path: ../../packages/shared_ui}
+dev_dependencies:
+  flutter_test: {sdk: flutter}
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true

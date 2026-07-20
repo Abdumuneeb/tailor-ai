@@ -1,0 +1,13 @@
+name: shared_ui
+description: Design system shared by both Fitting apps.
+version: 0.1.0
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+dependencies:
+  flutter: {sdk: flutter}
+  google_fonts: ^6.2.1
+  flutter_animate: ^4.5.2
+flutter:
+  assets:
+    - assets/translations/
+

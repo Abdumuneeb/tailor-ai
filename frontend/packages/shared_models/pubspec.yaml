@@ -1,0 +1,6 @@
+name: shared_models
+description: Typed domain models shared by Fitting clients.
+version: 0.1.0
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
